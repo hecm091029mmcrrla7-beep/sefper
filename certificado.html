@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Certificado ENGLISH4KIDS </title>
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Montserrat&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: #1f2933;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      z-index: 0;
+    }
+
+    .glow.gold {
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, #fde68a, transparent 70%);
+      top: 8%;
+      left: 10%;
+    }
+
+    .glow.blue {
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, #93c5fd, transparent 70%);
+      bottom: 10%;
+      right: 12%;
+    }
+
+    .glow.small {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, #facc15, transparent 70%);
+      top: 55%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .cert {
+      background: white;
+      width: 900px;
+      padding: 55px 70px 50px;
+      border: 14px solid #c9a227;
+      border-radius: 16px;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .sub {
+      letter-spacing: 4px;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 56px;
+      letter-spacing: 4px;
+      margin: 15px 0 30px;
+    }
+
+    .nombre {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin: 25px 0;
+    }
+
+    .divisor {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 30px 0;
+    }
+
+    .divisor::before,
+    .divisor::after {
+      content: "";
+      width: 120px;
+      height: 2px;
+      background: #c9a227;
+    }
+
+    .divisor span {
+      margin: 0 15px;
+      color: #c9a227;
+      font-size: 20px;
+    }
+
+    .puntaje {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 18px 0;
+    }
+
+    .firma {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 60px;
+      align-items: center;
+    }
+
+    .firma-manuscrita {
+      font-family: 'Great Vibes', cursive;
+      font-size: 36px;
+    }
+
+    .linea-firma {
+      width: 240px;
+      border-top: 2px solid black;
+      margin: 6px auto;
+    }
+
+    .firma-text {
+      font-size: 14px;
+    }
+
+    .sello {
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle at top, #fde68a, #c9a227);
+      border-radius: 50%;
+      position: relative;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, .3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .sello::before {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border: 3px dashed rgba(0, 0, 0, .45);
+      border-radius: 50%;
+    }
+
+    .boton-print {
+      display: flex;
+      justify-content: center;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 16px;
+      background: #111827;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .glow,
+      .boton-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="glow gold"></div>
+  <div class="glow blue"></div>
+  <div class="glow small"></div>
+
+  <div class="cert">
+    <div class="sub">GRUPO ENGLISH4KIDS</div>
+    <h1>CERTIFICADO</h1>
+
+    <p>Se certifica a:</p>
+    <div class="nombre" id="nombre">Alumno</div>
+
+    <div class="divisor"><span>◆</span></div>
+
+    <p id="mensaje"></p>
+    <div class="puntaje" id="puntaje"></div>
+
+    
+
+    <div class="firma">
+      <div>
+        <div class="firma-manuscrita">ENGLISH4KIDS</div>
+        <div class="linea-firma"></div>
+        <div class="firma-text">Encargado</div>
+      </div>
+
+      <div class="sello">
+        ENGLISH4KIDS<br>OFICIAL
+      </div>
+    </div>
+
+    <div class="boton-print">
+      <button onclick="window.print()">Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+  <!-- ==== SCRIPT SIN BASE DE DATOS ==== -->
+  <script>
+    const nombre = localStorage.getItem("nombreUsuario") || "Alumno";
+    document.getElementById("nombre").textContent = nombre;
+
+    
+
+    let mensaje = "";
+    let color = "";
+
+    if (calificacion >= 9) {
+      mensaje = "Ha aprobado el examen con un excelente desempeño académico con una calificación de:";
+      color = "#166534";
+    } else if (calificacion >= 8) {
+      mensaje = "Ha aprobado el examen con un buen desempeño académico con una calificación de:";
+      color = "#1e40af";
+    } else {
+      mensaje = "Ha aprobado satisfactoriamente el examen con una calificación de:";
+      color = "#92400e";
+    }
+
+    document.getElementById("mensaje").innerText = mensaje;
+
+    const p = document.getElementById("puntaje");
+    p.innerText = calificacion.toFixed(1);
+    p.style.color = color;
+
+    document.getElementById("fecha").innerText =
+      new Date().toLocaleDateString("es-MX");
+  </script>
+  <script>
+  const nombreGuardado = localStorage.getItem("nombreUsuario");
+  document.getElementById("nombre").textContent =
+    nombreGuardado ? nombreGuardado : "Alumno";
+</script>
+
+
+</body>
+
+</html>

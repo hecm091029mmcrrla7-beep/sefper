@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Discapacidad Visual | English for Kids</title>
+  <link rel="stylesheet" href="css/visual.css">
+</head>
+
+<body>
+  <div class="top-bar">
+    <a href="index.html?skipSplash=true" class="btn-regresar">
+      ⬅ Regresar
+    </a>
+  </div>
+
+
+  <header class="visual-header">
+    <h1 tabindex="0">Discapacidad Visual</h1>
+    <p tabindex="0">Aprendizaje de inglés accesible</p>
+
+    <!-- BOTÓN PARA AUDIO -->
+    <button onclick="iniciarAudio()" class="btn-audio">
+      🔊Iniciar audio
+    </button>
+  </header>
+
+  <main id="contenido">
+    <!-- MENÚ DE NIVELES -->
+    <nav class="niveles-nav">
+      <button onclick="cargarNivel(1)">Nivel Básico</button>
+      <button onclick="cargarNivel(2)">Nivel Medio</button>
+      <button onclick="cargarNivel(3)">Nivel Avanzado</button>
+    </nav>
+
+    <!-- ACTIVIDADES -->
+    <section id="actividades" aria-live="polite"></section>
+
+    <!-- RESULTADO -->
+    <section id="resultado" aria-live="polite"></section>
+
+    <!-- DIPLOMA -->
+    <section id="diploma" class="oculto">
+      <h2 tabindex="0">🎓 Diploma</h2>
+
+      <p tabindex="0">Aprobaste el nivel con calificación mayor o igual a 8</p>
+    </section>
+
+    <button id="btnCertificado" class="oculto" disabled onclick="window.open('certificado.html','_blank')">
+      Ver certificado
+    </button>
+
+
+
+
+  </main>
+
+  <!-- SCRIPT -->
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>

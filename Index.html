@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>English for Kids</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ================= SPLASH ================= -->
+  <div id="splash">
+    <div class="splash-content">
+      <img src="img/English4Kids.png" alt="English for Kids Logo">
+      <h1 class="bounce">Aprende Inglés</h1>
+    </div>
+  </div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+
+    <div class="nav-brand">
+      <span class="title">ENGLISH4KIDS</span>
+      <img src="img/English4Kids.png" alt="Logo English for Kids" class="nav-logo-img">
+    </div>
+
+    <ul class="nav-menu">
+      <li><a href="#">Inicio</a></li>
+
+      <li class="dropdown">
+        <a href="#">Discapacidades</a>
+        <ul class="dropdown-menu">
+          <li><a href="visual.html">Visual</a></li>
+          <li><span class="disabled">TDAH</span></li>
+          <li><span class="disabled">Mental</span></li>
+          <li><span class="disabled">Psicosocial</span></li>
+          <li><span class="disabled">Motriz</span></li>
+          <li><span class="disabled">Auditiva</span></li>
+          <li><span class="disabled">Intelectual</span></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" tabindex="0">Niveles</a>
+        <ul class="dropdown-menu">
+          <li><a href="#" onclick="cargarNivel(1)">Básico</a></li>
+          <li><a href="#" onclick="cargarNivel(2)">Medio</a></li>
+          <li><a href="#" onclick="cargarNivel(3)">Avanzado</a></li>
+        </ul>
+      </li>
+
+      <li><a href="#evaluacion">Evaluación</a></li>
+    </ul>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="contenido">
+
+    <section class="registro" aria-live="polite">
+      <h2 tabindex="0">Registro del usuario</h2>
+
+      <p tabindex="0">
+        Para una mejor experiencia, esta aplicación debe usarse con una
+        línea de apoyo, como un familiar, docente o tutor que acompañe al usuario.
+      </p>
+
+      <label for="nombreUsuario">Ingresa tu nombre:</label>
+      <input type="text" id="nombreUsuario" placeholder="Escribe tu nombre" aria-label="Nombre del usuario" />
+
+      <button onclick="guardarNombre()">
+        Continuar
+      </button>
+    </section>
+
+    <section class="instrucciones">
+      <h2 tabindex="0">¿Cómo usar la aplicación?</h2>
+      <ol tabindex="0">
+        <li>Selecciona tu discapacidad.</li>
+        <li>Elige el nivel básico para comenzar.</li>
+        <li>Escucha atentamente cada pregunta.</li>
+        <li>Responde usando los botones.</li>
+        <li>Obtén tu diploma al aprobar con 8 o más.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- ================= SCRIPT SPLASH ================= -->
+  <script>
+    window.addEventListener("load", () => {
+      setTimeout(() => {
+        const splash = document.getElementById("splash");
+        splash.classList.add("ocultar");
+
+        setTimeout(() => {
+          splash.style.display = "none";
+        }, 1000);
+      }, 2500);
+    });
+  </script>
+
+  <!-- ================= SCRIPT LÓGICA ================= -->
+
+
+
+  <!-- ⬇️ AQUÍ PEGAS EL SCRIPT -->
+  <script>
+    function guardarNombre() {
+      const input = document.getElementById("nombreUsuario");
+
+      if (!input) {
+        alert("No se encontró el campo de nombre");
+        return;
+      }
+
+      const nombre = input.value.trim();
+
+      if (nombre === "") {
+        alert("Escribe tu nombre");
+        return;
+      }
+
+      localStorage.setItem("nombreUsuario", nombre);
+      alert("Nombre guardado correctamente");
+    }
+  </script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const splash = document.getElementById("splash");
+
+    if (params.get("skipSplash") === "true") {
+      // Saltar splash
+      splash.style.display = "none";
+    } else {
+      // Mostrar splash normal
+      window.addEventListener("load", () => {
+        setTimeout(() => {
+          splash.classList.add("ocultar");
+
+          setTimeout(() => {
+            splash.style.display = "none";
+          }, 1000);
+        }, 2500);
+      });
+    }
+  </script>
+
+</body>
+
+
+</body>
+
+</html>

@@ -1,0 +1,262 @@
+/* ================= GENERAL ================= */
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* ================= SPLASH ================= */
+#splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+
+  background: url("../img/fond.jpeg") no-repeat center center;
+  background-size: cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.splash-content {
+  text-align: center;
+}
+
+/* LOGO SPLASH */
+#splash img {
+  width: 80%;
+  max-width: 320px;
+  height: auto;
+}
+
+/* TEXTO SPLASH */
+#splash h1 {
+  margin-top: 20px;
+  font-size: 2.5rem;
+  color: rgb(43, 48, 138);
+}
+
+/* OCULTAR SPLASH */
+#splash.ocultar {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================= ANIMACIÓN ================= */
+.bounce {
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* ================= CONTENIDO ================= */
+#contenido {
+  padding: 20px;
+  background: url("../img/fond.jpeg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+}
+
+/* ================= BANNER ================= */
+.banner img {
+  width: 200px;
+}
+
+/* ================= BOTONES ================= */
+button, a {
+  font-size: 20px;
+  padding: 10px;
+  margin: 10px;
+  background-color: rgba(191, 0, 255, 0.112);
+  color: black;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* ================= MENÚ ================= */
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* ================= OCULTO ================= */
+.oculto {
+  display: none;
+}
+
+/* ================= NAVBAR (LÍNEA DE APOYO) ================= */
+/* ================= NAVBAR ================= */
+.navbar {
+  background-color: #88aef0; /* Amarillo */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 55px 35px;
+  position: relative;
+  min-height: 100px;
+  border-bottom: 4px solid #2e4c7d; /* Verde */
+}
+
+/* BLOQUE LOGO + TEXTO */
+.nav-brand {
+  position: absolute;
+  left: 50%;
+  top: 51%;
+  transform: translate(-50%,-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* justify-content: center;
+  gap: 30px; */
+}
+
+.title {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #2e4c7d; /* Verde */
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* IMAGEN LOGO */
+.nav-logo-img {
+  width: 150px;
+  height: auto;
+  text-align: center;
+}
+
+/* MENU PRINCIPAL */
+.nav-menu {
+  list-style: none;
+  display: flex;
+  margin-left: auto;
+  font-size: 1.1rem;
+  padding: 18px 50px;
+}
+
+.nav-menu li {
+  position: relative;
+}
+
+.nav-menu a {
+  color: #000;
+  font-size: 1.2rem;
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+
+/* HOVER */
+
+/* ================= DROPDOWN ================= */
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #88aef0;
+  border: 3px solid #2e4c7d;
+  border-radius: 6px;
+  padding: 10px;
+  min-width: 180px;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  font-size: 1.1rem;
+}
+
+/* DESACTIVADOS */
+.disabled {
+  color: #777;
+  cursor: not-allowed;
+  font-size: 1.1rem;
+}
+
+/* ACCESIBILIDAD */
+.nav-menu a:focus {
+  outline: 3px solid #2e4c7d;
+}
+
+#actividades {
+  margin-top: 30px;
+}
+
+#actividades button {
+  display: block;        /* uno debajo del otro */
+  width: 100%;
+  max-width: 300px;
+  margin: 15px auto;     /* separación */
+  font-size: 22px;
+  padding: 12px;
+}
+
+#contenedor{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.registro{
+  background-color: rgba(155, 151, 237, 0.454);
+  padding: 5% 5%;
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgb(0, 0, 0, 0.15);
+  text-align: center;
+  color: black;
+  margin: auto;
+}
+
+.registro input{
+  width: 100%;
+  padding: 8px;
+  margin: 10px;
+}
+
+registro button{
+  padding: 8px 16px;
+  margin-top: 10px;
+}
+
+.instrucciones{
+  margin-top: 30px;
+  max-width: 500px;
+  text-align: center;
+  margin: auto;
+  color: rgb(108, 56, 187);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 1.4rem;
+  padding: 20px 10px;
+}
+
+.instrucciones ol{
+  list-style: none;
+  padding-left: 0;
+  color: rgb(108, 56, 187);
+  
+}
+
+.navbar sgv{
+  width: 30%;
+  height: 30%;
+}
